@@ -1,5 +1,6 @@
 from flask import Flask, render_template, request, redirect, session, jsonify
 import datetime
+import os
 import mysql.connector
 from data.conexao import Conexao
 from model.control_mensagem import Mensagem
@@ -7,7 +8,7 @@ from model.control_usuario import Usuario
 
 app= Flask(__name__)
 
-app.secret_key="sesisenai"
+app.secret_key = os.getenv("SECRET_KEY", "troque-esta-chave")
 
 @app.route("/pagina-mensg")
 def pagina_principal():
